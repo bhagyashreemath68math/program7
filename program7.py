@@ -1,16 +1,14 @@
 import sys
 
-if len(sys.argv) == 2:
-    script_name = sys.argv[0]
-    array = [none] * 11
-    array[10] = sys.argv[1]
+if len(sys.argv) > 2:
+    scores = list(map(int, sys.argv[1:]))
+   
 else:
-    array = [1,2,3,9,7,10,5]
+    scores = list(map(int, input("Enter scores separated by space:").split()))
 
-    sum_of_elements = sum(array)
-    print("Sum of elements:", sum_of_elements)
-    avg_of_elements = sum_of_elements / len(array)
-    print("Average of elements:", avg_of_elements)
+    total = sum(scores)
+    average = total / len(scores)
 
-    print("Max elements:", max(array))
-    print("Min elements:", min(array))
+
+    print("Sum of scores:", total)
+    print("Average of scores:", average)
